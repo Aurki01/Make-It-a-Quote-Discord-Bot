@@ -935,6 +935,15 @@ class QuotePreviewView(View):
         except Exception:
             pass
 
+    async def interaction_check(self, interaction: Interaction) -> bool:
+        if self.requestor_id and interaction.user.id != self.requestor_id:
+            await interaction.response.send_message(
+                "Only the person who requested this quote can edit or send it.",
+                ephemeral=True,
+            )
+            return False
+        return True
+
     # ── button / select callbacks ─────────────
 
     async def _on_light(self, interaction: Interaction):
